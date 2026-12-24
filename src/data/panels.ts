@@ -64,11 +64,11 @@ export const HOME_PANELS: PanelDef[] = [
       "I help run racing teams and esports communities, commentate races and run events.",
     ],
     photo: liveryPhoto(
-      "dts_aston_v8_1",
-      2,
-      "DTS Academy Aston Martin V8 Vantage GT3 Evo in red, white and black, seen from above in Le Mans Ultimate",
+      "srt_ir_ferrari_296_gt3_1",
+      3,
+      "Soar-N Racing Team's Ferrari 296 GT3 in white, red and gold, cornering in iRacing",
     ),
-    tone: "dark",
+    tone: "light",
     actions: [{ label: "See projects", href: "/projects", primary: true }],
   },
   {

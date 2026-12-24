@@ -74,7 +74,6 @@
  *   --panel-h  height of the panel
  *   --crop     which part of the photo is kept (0 = top, 1 = bottom)
  *   --text-y   where the text starts, as a fraction of the full photo height
- *   --zoom     enlarges the photo, cropping its left side (1 = no zoom)
  *
  * 56.25cqw is the full height of a 16:9 photo at the panel's width. If a photo
  * changes, set these again. Text on the left always starts at 4%, so those
@@ -83,25 +82,18 @@
 @media (min-width: 1100px) {
   .jw-panel {
     --panel-h: min(0.5625 * var(--panel-w), max(70svh, 0.36 * var(--panel-w)));
-    --zoom: 1;
-    overflow: hidden;
   }
 
   .jw-panel > img {
     height: var(--panel-h);
     aspect-ratio: auto;
     object-position: 0 calc(var(--crop) * 100%);
-    width: calc(var(--zoom) * 100%);
-    max-width: none;
-    margin-left: calc((1 - var(--zoom)) * 100%);
   }
 
   .jw-panel-text {
     position: absolute;
-    --photo-h: calc(var(--zoom) * 56.25cqw);
     top: calc(
-      var(--text-y) * var(--photo-h) - var(--crop) *
-        (var(--photo-h) - var(--panel-h))
+      var(--text-y) * 56.25cqw - var(--crop) * (56.25cqw - var(--panel-h))
     );
     padding: 0;
     font-size: max(16px, 1.3cqw);
@@ -135,6 +127,17 @@
     padding: max(8px, 0.7cqw) 1.2em;
   }
 
+  /* Mid-grey tarmac needs large text to read well: 18.7px bold or more. */
+  .jw-panel--hero .jw-panel-text,
+  .jw-panel--esports .jw-panel-text {
+    font-size: max(18.7px, 1.3cqw);
+  }
+
+  .jw-panel--hero :is(p, .jw-link),
+  .jw-panel--esports :is(p, .jw-link) {
+    font-weight: 700;
+  }
+
   /* Tarmac below the rear of the Genesis. Taller, to keep the whale in view. */
   .jw-panel--hero {
     --panel-h: min(0.5625 * var(--panel-w), max(78svh, 0.42 * var(--panel-w)));
@@ -142,21 +145,14 @@
     --text-y: 0.645;
   }
 
-  /* 18.7px bold counts as large text, which the mottled tarmac needs. */
   .jw-panel--hero .jw-panel-text {
     left: 60.5%;
     right: 0.8%;
-    font-size: max(18.7px, 1.3cqw);
   }
 
   .jw-panel--hero h1 {
     margin-bottom: 0.3em;
     font-size: 2.3cqw;
-  }
-
-  .jw-panel--hero p,
-  .jw-panel--hero .jw-link {
-    font-weight: 700;
   }
 
   .jw-panel--hero .jw-actions {
@@ -174,20 +170,15 @@
     width: 26.5%;
   }
 
-  /*
-   * Pale tarmac beside the Aston. Taller, to keep the DTS logo whole, and
-   * zoomed so the red paint on the left stays clear of the text.
-   */
+  /* Open tarmac in front of the Soar-N Ferrari. */
   .jw-panel--esports {
-    --panel-h: min(0.5625 * var(--panel-w), max(70svh, 0.42 * var(--panel-w)));
-    --crop: 0.85;
-    --text-y: 0.655;
-    --zoom: 1.095;
+    --crop: 0.55;
+    --text-y: 0.53;
   }
 
   .jw-panel--esports .jw-panel-text {
     left: 4%;
-    width: 30%;
+    width: 34%;
   }
 
   /* Sky left of the sun. */
