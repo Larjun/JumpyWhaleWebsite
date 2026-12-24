@@ -26,6 +26,8 @@
 }
 
 .jw-page section {
+  /* Clears the sticky header when a link jumps to a section. */
+  scroll-margin-top: 120px;
   margin-top: 88px;
 }
 

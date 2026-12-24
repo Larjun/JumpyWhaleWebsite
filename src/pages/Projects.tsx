@@ -66,7 +66,7 @@ export default function Projects() {
         ))}
       </section>
 
-      <section>
+      <section id="software">
         <h2>Software</h2>
         {SOFTWARE.map((project) => (
           <ProjectRow key={project.name} project={project} />

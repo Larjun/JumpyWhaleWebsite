@@ -84,8 +84,8 @@ export const HOME_PANELS: PanelDef[] = [
     ),
     tone: "dark",
     actions: [
-      { label: "Open the planner", href: LINKS.planner },
-      { label: "Visit SRA", href: LINKS.sra },
+      { label: "See software", href: "/projects#software" },
+      { label: "My GitHub", href: LINKS.github },
     ],
   },
   {

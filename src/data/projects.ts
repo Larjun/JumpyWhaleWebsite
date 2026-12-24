@@ -96,6 +96,14 @@ export const TEAMS: Project[] = [
 
 export const SOFTWARE: Project[] = [
   {
+    name: "Sim Racing Alliance website",
+    role: "Website support",
+    period: "Ongoing",
+    description:
+      "The website for our community of 650+ racers. I help keep it running, from sign-ups to results.",
+    action: { label: "Visit the website", href: LINKS.sra },
+  },
+  {
     name: "Sim Racing Enduro Planner",
     role: "Creator",
     period: "2025",
@@ -104,19 +112,11 @@ export const SOFTWARE: Project[] = [
     action: { label: "Open the planner", href: LINKS.planner },
   },
   {
-    name: "Sim Racing Alliance website",
-    role: "Website support",
-    period: "Ongoing",
-    description:
-      "The website for our community of 650+ racers. I help keep it running, from sign-ups to results, plus the odd support ticket at midnight.",
-    action: { label: "Visit the website", href: LINKS.sra },
-  },
-  {
     name: "ACC Livery Cleaner",
     role: "Creator",
     period: "2024",
     description:
-      "I built this simple tool with the help of a buddy to clean up liveries in Assetto Corsa Competizione.",
+      "I built this simple tool to clean up liveries in Assetto Corsa Competizione.",
     action: {
       label: "View on GitHub",
       href: "https://github.com/Larjun/acc_liveries_clean_up",

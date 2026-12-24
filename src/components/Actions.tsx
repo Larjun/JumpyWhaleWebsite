@@ -38,10 +38,11 @@ export function SmartLink({
   );
 }
 
-function ButtonAction({ label, href }: Action) {
+function ButtonAction({ label, href, outline }: Action & { outline: boolean }) {
+  const className = outline ? "jw-button jw-button--outline" : "jw-button";
   if (href.startsWith("/")) {
     return (
-      <Button component={Link} to={href} className="jw-button">
+      <Button component={Link} to={href} className={className}>
         {label}
       </Button>
     );
@@ -50,7 +51,7 @@ function ButtonAction({ label, href }: Action) {
     <Button
       component="a"
       href={href}
-      className="jw-button"
+      className={className}
       {...(href.startsWith("mailto:") ? {} : external)}
     >
       {label}
@@ -58,19 +59,13 @@ function ButtonAction({ label, href }: Action) {
   );
 }
 
-/** The first action is a button and any others are text links, on every page. */
+/** The first action is a filled button and any others are outlined, on every page. */
 export default function Actions({ actions }: { actions: Action[] }) {
   return (
     <div className="jw-actions">
-      {actions.map((action, i) =>
-        i === 0 ? (
-          <ButtonAction key={action.label} {...action} />
-        ) : (
-          <SmartLink key={action.label} href={action.href}>
-            {action.label}
-          </SmartLink>
-        ),
-      )}
+      {actions.map((action, i) => (
+        <ButtonAction key={action.label} {...action} outline={i > 0} />
+      ))}
     </div>
   );
 }

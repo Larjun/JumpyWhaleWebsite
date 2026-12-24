@@ -10,6 +10,7 @@
 
 :root {
   --jw-accent: #00ffa1;
+  --jw-button: #0b5c40;
   --jw-ink: #07130e;
   --jw-bg: #0f0f0f;
   --jw-surface: #202422;
@@ -151,25 +152,37 @@ a {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 12px 24px;
+  gap: 12px;
   margin-top: 20px;
 }
 
-/* Quiet on purpose: the cars are the bright part of the page. */
+/* A deep version of the brand teal, so the cars stay the bright part. */
 .jw-button {
   height: auto;
-  border: 1px solid #6b746f;
-  background: var(--jw-bg);
-  color: var(--jw-text);
   padding: 0.6em 1.2em;
+  border: 1px solid var(--jw-button);
+  background: var(--jw-button);
+  color: #fff;
   font-size: inherit;
   line-height: 1.5;
 }
 
 .jw-button:hover {
   border-color: var(--jw-accent);
-  background: var(--jw-bg);
+  background: var(--jw-button);
   color: var(--jw-accent);
+}
+
+/* Takes the colour of the text around it, so it works on light photos too. */
+.jw-button--outline,
+.jw-button--outline:hover {
+  border-color: currentColor;
+  background: none;
+  color: inherit;
+}
+
+.jw-button--outline:hover {
+  background: color-mix(in srgb, currentColor 16%, transparent);
 }
 
 .jw-link {

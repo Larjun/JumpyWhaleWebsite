@@ -5,14 +5,19 @@ import { pageFor } from "../data/pages";
 import Footer from "./Footer";
 import Header from "./Header";
 
-/** Header, page and footer. Sets the title and scrolls to the top on each page. */
+/** Header, page and footer. Sets the title and scrolls to the top, or to the linked section. */
 export default function SiteLayout() {
-  const { pathname } = useLocation();
+  const { pathname, hash } = useLocation();
 
   useEffect(() => {
     document.title = pageFor(pathname).title;
-    window.scrollTo({ top: 0, behavior: "instant" });
   }, [pathname]);
+
+  useEffect(() => {
+    const section = hash && document.getElementById(hash.slice(1));
+    if (section) section.scrollIntoView({ behavior: "instant" });
+    else window.scrollTo({ top: 0, behavior: "instant" });
+  }, [pathname, hash]);
 
   return (
     <Box

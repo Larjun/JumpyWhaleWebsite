@@ -159,8 +159,8 @@
     font-size: max(18.7px, 1.3cqw);
   }
 
-  .jw-panel--hero :is(p, .jw-link),
-  .jw-panel--esports :is(p, .jw-link) {
+  .jw-panel--hero :is(p, .jw-button--outline),
+  .jw-panel--esports :is(p, .jw-button--outline) {
     font-weight: 700;
   }
 
@@ -215,8 +215,8 @@
 
   /* Sky left of the sun. */
   .jw-panel--code {
-    --crop: 0.45;
-    --text-y: 0.19;
+    --crop: 0.36;
+    --text-y: 0.155;
   }
 
   .jw-panel--code .jw-panel-text {
