@@ -1,10 +1,9 @@
-/* Full-width photo panels with dark gaps between them. */
+/* Full-width photo panels with a slim dark gap between them. */
 .jw-panels {
   /* On very wide, short windows the panel stops growing so it still fits. */
   --panel-w: min(100vw, 228svh);
   display: grid;
-  gap: clamp(28px, 6.5svh, 72px);
-  padding-bottom: clamp(28px, 6.5svh, 72px);
+  gap: 12px;
 }
 
 .jw-panel {
