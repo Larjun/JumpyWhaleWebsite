@@ -71,7 +71,7 @@ export default function Projects() {
 
       <LeadProject project={LEAD_PROJECT} />
 
-      <section>
+      <section id="teams">
         <h2>Teams and leagues</h2>
         {TEAMS.map((project) => (
           <ProjectRow key={project.name} project={project} />

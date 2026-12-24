@@ -32,7 +32,7 @@ export const PAGES: PageMeta[] = [
     title: "Projects | Jumpy Whale",
     description: "Racing teams, liveries, software and content by Arjun.",
     image: "/og/projects.jpg",
-    imageAlt: "Side view of the teal and white Jumpy Whale Design Genesis",
+    imageAlt: "Soar-N Racing Team McLaren GT3 in red, yellow, black and chrome",
   },
   {
     path: "/about",

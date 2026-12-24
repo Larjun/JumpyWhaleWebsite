@@ -10,7 +10,10 @@ export const ABOUT_PARAGRAPHS: string[] = [
 ];
 
 export const ABOUT_FACTS: { label: string; value: string }[] = [
-  { label: "What I race", value: "Assetto Corsa, iRacing, Le Mans Ultimate" },
+  {
+    label: "What I race",
+    value: "Assetto Corsa & Competizione, iRacing, Le Mans Ultimate",
+  },
   {
     label: "Who I race with",
     value: "Soar-N Racing Team, DTS Academy Esports",

@@ -4,7 +4,7 @@ import { LINKS } from "../data/links";
 
 /** Logo and menu. On small screens the menu opens from a burger button. */
 export default function Header() {
-  const { key } = useLocation();
+  const { key, pathname } = useLocation();
   // Remembers where the menu was opened, so going to any page closes it.
   const [openedAt, setOpenedAt] = useState<string | null>(null);
   const open = openedAt === key;
@@ -33,7 +33,10 @@ export default function Header() {
   }, [open]);
 
   return (
-    <header className="jw-header" ref={header}>
+    <header
+      className={pathname === "/" ? "jw-header jw-header--home" : "jw-header"}
+      ref={header}
+    >
       <div className="jw-wrap jw-header-inner">
         <Link to="/" className="jw-logo" aria-label="Jumpy Whale home">
           jumPy whAle

@@ -68,7 +68,7 @@ export const HOME_PANELS: PanelDef[] = [
       "Soar-N Racing Team's Ferrari 296 GT3 in white, red and gold, cornering in iRacing",
     ),
     tone: "light",
-    actions: [{ label: "See projects", href: "/projects" }],
+    actions: [{ label: "See teams", href: "/projects#teams" }],
   },
   {
     id: "code",
