@@ -14,15 +14,11 @@ function LeadProject({ project }: { project: Project }) {
   const { name, role, period, description, image, action } = project;
   return (
     <article className="jw-lead">
-      <img {...image} sizes="(max-width: 1288px) 100vw, 1240px" />
+      <img {...image} sizes="92vw" />
       <div className="jw-more-cars">
         {MORE_CAR_PHOTOS.map(({ href, image }) => (
           <SmartLink key={image.src} href={href} className="jw-car">
-            <img
-              {...image}
-              sizes="(max-width: 1288px) 33vw, 411px"
-              loading="lazy"
-            />
+            <img {...image} sizes="31vw" loading="lazy" />
           </SmartLink>
         ))}
       </div>

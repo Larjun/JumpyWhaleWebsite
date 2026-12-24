@@ -155,6 +155,8 @@
 .jw-about > img {
   position: sticky;
   top: 96px;
+  max-height: calc(100svh - 128px);
+  object-fit: cover;
 }
 
 .jw-about .jw-intro {
@@ -232,6 +234,7 @@
   .jw-about > img {
     position: static;
     order: -1;
+    max-height: none;
     max-width: 480px;
   }
 }

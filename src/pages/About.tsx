@@ -36,7 +36,7 @@ export default function About() {
       </div>
       <img
         {...portrait}
-        sizes="(max-width: 528px) 100vw, 480px"
+        sizes="(min-width: 901px) 38vw, (max-width: 528px) 100vw, 480px"
         width={900}
         height={1125}
         alt="Arjun at the wheel of a kart, number 74, coming through a corner"

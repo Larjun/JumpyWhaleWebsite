@@ -65,7 +65,7 @@ export function ikPortrait(
   } = {},
 ) {
   const { region, aspectRatio = "4-5", quality = 80 } = options;
-  const widths = [400, 560, 700, 900];
+  const widths = [400, 560, 700, 900, 1300];
 
   const url = (w: number) => {
     if (!region) return ikUrl(path, { width: w, quality, aspectRatio });

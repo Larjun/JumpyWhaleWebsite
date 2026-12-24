@@ -20,6 +20,8 @@
   --jw-focus: var(--jw-accent);
   color-scheme: dark;
   scrollbar-color: #00a86b var(--jw-bg);
+  /* Keeps the scrollbar's space on short pages too, so the menu doesn't shift. */
+  scrollbar-gutter: stable;
 }
 
 /* ─── Base ───────────────────────────────────────────────────────────────── */
@@ -67,8 +69,15 @@ a {
 }
 
 .jw-wrap {
-  width: min(1240px, 100% - 48px);
+  width: calc(100% - 48px);
   margin-inline: auto;
+}
+
+/* The same margins on every page, lined up with the text on the Home photos. */
+@media (min-width: 1100px) {
+  .jw-wrap {
+    width: calc(0.92 * min(100%, 228svh));
+  }
 }
 
 /* ─── Header and footer ──────────────────────────────────────────────────── */
