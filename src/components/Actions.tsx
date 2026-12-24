@@ -6,8 +6,6 @@ export type Action = {
   label: string;
   /** A route ("/projects"), a mailto: address or an external URL. */
   href: string;
-  /** Filled button. Use at most one per section; the rest are text links. */
-  primary?: boolean;
 };
 
 const external = { target: "_blank", rel: "noreferrer" };
@@ -40,7 +38,7 @@ export function SmartLink({
   );
 }
 
-function PrimaryAction({ label, href }: Action) {
+function ButtonAction({ label, href }: Action) {
   if (href.startsWith("/")) {
     return (
       <Button component={Link} to={href} className="jw-button">
@@ -60,12 +58,13 @@ function PrimaryAction({ label, href }: Action) {
   );
 }
 
+/** The first action is a button and any others are text links, on every page. */
 export default function Actions({ actions }: { actions: Action[] }) {
   return (
     <div className="jw-actions">
-      {actions.map((action) =>
-        action.primary ? (
-          <PrimaryAction key={action.label} {...action} />
+      {actions.map((action, i) =>
+        i === 0 ? (
+          <ButtonAction key={action.label} {...action} />
         ) : (
           <SmartLink key={action.label} href={action.href}>
             {action.label}

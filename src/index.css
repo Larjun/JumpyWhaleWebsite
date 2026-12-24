@@ -155,15 +155,21 @@ a {
   margin-top: 20px;
 }
 
+/* Quiet on purpose: the cars are the bright part of the page. */
 .jw-button {
   height: auto;
+  border: 1px solid #6b746f;
+  background: var(--jw-bg);
+  color: var(--jw-text);
   padding: 0.6em 1.2em;
   font-size: inherit;
   line-height: 1.5;
 }
 
 .jw-button:hover {
-  background: #80ffd1;
+  border-color: var(--jw-accent);
+  background: var(--jw-bg);
+  color: var(--jw-accent);
 }
 
 .jw-link {

@@ -60,7 +60,7 @@ export const LEAD_PROJECT: Project = {
     "Soar-N Racing Team McLaren GT3 in red, yellow, black and chrome, in Le Mans Ultimate",
     true,
   ),
-  action: { label: "View liveries", href: LINKS.liveries, primary: true },
+  action: { label: "View liveries", href: LINKS.liveries },
 };
 
 export const TEAMS: Project[] = [
@@ -108,7 +108,7 @@ export const SOFTWARE: Project[] = [
       height: 1280,
       alt: "Fuel calculator in the Sim Racing Enduro Planner",
     },
-    action: { label: "Open the planner", href: LINKS.planner, primary: true },
+    action: { label: "Open the planner", href: LINKS.planner },
   },
   {
     name: "ACC Livery Cleaner",

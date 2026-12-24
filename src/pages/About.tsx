@@ -29,7 +29,7 @@ export default function About() {
         </dl>
         <Actions
           actions={[
-            { label: "Email me", href: LINKS.email, primary: true },
+            { label: "Email me", href: LINKS.email },
             { label: "My resume", href: LINKS.resume },
           ]}
         />

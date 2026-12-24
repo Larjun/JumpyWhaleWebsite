@@ -11,7 +11,6 @@ export type PanelDef = {
   photo: { src: string; srcSet: string; alt: string };
   /** Text colour that reads on the photo: light on dark track, or dark on pale. */
   tone: "light" | "dark";
-  /** Start with one primary action (the button). Any others are text links. */
   actions: Action[];
 };
 
@@ -39,7 +38,7 @@ export const HOME_PANELS: PanelDef[] = [
     ),
     tone: "light",
     actions: [
-      { label: "See projects", href: "/projects", primary: true },
+      { label: "See projects", href: "/projects" },
       { label: "My resume", href: LINKS.resume },
     ],
   },
@@ -55,7 +54,7 @@ export const HOME_PANELS: PanelDef[] = [
       "Raiden Shogun from Genshin Impact making a heart with her hands, on the bonnet of Madhaus Racing's purple Honda NSX GT3 in Assetto Corsa Competizione",
     ),
     tone: "light",
-    actions: [{ label: "View liveries", href: LINKS.liveries, primary: true }],
+    actions: [{ label: "View liveries", href: LINKS.liveries }],
   },
   {
     id: "esports",
@@ -69,7 +68,7 @@ export const HOME_PANELS: PanelDef[] = [
       "Soar-N Racing Team's Ferrari 296 GT3 in white, red and gold, cornering in iRacing",
     ),
     tone: "light",
-    actions: [{ label: "See projects", href: "/projects", primary: true }],
+    actions: [{ label: "See projects", href: "/projects" }],
   },
   {
     id: "code",
@@ -85,7 +84,7 @@ export const HOME_PANELS: PanelDef[] = [
     ),
     tone: "dark",
     actions: [
-      { label: "Open the planner", href: LINKS.planner, primary: true },
+      { label: "Open the planner", href: LINKS.planner },
       { label: "Visit SRA", href: LINKS.sra },
     ],
   },
@@ -101,6 +100,6 @@ export const HOME_PANELS: PanelDef[] = [
       "Soar-N Racing Team's Porsche 911 GT3 R in dazzle camo, seen from above in iRacing",
     ),
     tone: "light",
-    actions: [{ label: "Email me", href: LINKS.email, primary: true }],
+    actions: [{ label: "Email me", href: LINKS.email }],
   },
 ];
