@@ -85,10 +85,10 @@ export const TEAMS: Project[] = [
   },
   {
     name: "Sim Racing Alliance",
-    role: "Commentator and website support",
+    role: "Commentator",
     period: "2023 to present",
     description:
-      "A community of 650+ racers. I started racing here in 2023 and became a commentator in 2024. On race day I'm on the mic, sometimes keeping track of up to fifty drivers a division. I also help keep the website running, from sign-ups to results.",
+      "A community of 650+ racers. I started racing here in 2023 and became a commentator in 2024. On race day I'm on the mic, sometimes keeping track of up to fifty drivers a division.",
     image: logo("sraLogo.png", "Sim Racing Alliance logo"),
     action: { label: "Visit SRA", href: LINKS.sra },
   },
@@ -97,13 +97,23 @@ export const TEAMS: Project[] = [
 export const SOFTWARE: Project[] = [
   {
     name: "Sim Racing Enduro Planner",
+    role: "Creator",
     period: "2025",
     description:
       "Fuel, stints, driver swaps and pit windows for long races, worked out properly. I built it for our own team after I decided there's only so much a spreadsheet can do. Feel free to try it out for your own team. It's free!",
     action: { label: "Open the planner", href: LINKS.planner },
   },
   {
+    name: "Sim Racing Alliance website",
+    role: "Website support",
+    period: "Ongoing",
+    description:
+      "The website for our community of 650+ racers. I help keep it running, from sign-ups to results, plus the odd support ticket at midnight.",
+    action: { label: "Visit the website", href: LINKS.sra },
+  },
+  {
     name: "ACC Livery Cleaner",
+    role: "Creator",
     period: "2024",
     description:
       "I built this simple tool with the help of a buddy to clean up liveries in Assetto Corsa Competizione.",
