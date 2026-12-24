@@ -83,27 +83,13 @@
   background: none;
 }
 
-.jw-row .jw-actions,
-.jw-software .jw-actions {
+/* Without a logo, the name takes its column, so the text still lines up. */
+.jw-row-name:first-child {
+  grid-column: span 2;
+}
+
+.jw-row .jw-actions {
   margin-top: 16px;
-}
-
-.jw-software {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 48px;
-  align-items: start;
-}
-
-.jw-software img {
-  margin-bottom: 24px;
-  aspect-ratio: 16 / 10;
-  object-fit: cover;
-  object-position: 50% 0;
-}
-
-.jw-software .jw-period {
-  margin-block: 4px 12px;
 }
 
 /* ─── About ──────────────────────────────────────────────────────────────── */
@@ -167,7 +153,6 @@
   }
 
   .jw-lead-text,
-  .jw-software,
   .jw-about {
     grid-template-columns: 1fr;
   }

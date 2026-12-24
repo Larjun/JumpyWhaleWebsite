@@ -1,4 +1,3 @@
-import planner from "../assets/enduro-planner.jpg";
 import type { Action } from "../components/Actions";
 import { ikSrcSet, ikUrl, liveryPath } from "../lib/imagekit";
 import { LINKS } from "./links";
@@ -16,7 +15,8 @@ export type Project = {
   role?: string;
   period: string;
   description: string;
-  image: ProjectImage;
+  /** Leave out for a text-only row. */
+  image?: ProjectImage;
   action?: Action;
 };
 
@@ -25,12 +25,11 @@ function liveryPhoto(
   photoName: string,
   photoIndex: number,
   alt: string,
-  large = false,
 ): ProjectImage {
   const path = liveryPath(photoName, photoIndex);
   return {
-    src: ikUrl(path, { width: large ? 1280 : 960, quality: 72 }),
-    srcSet: ikSrcSet(path, 72, large),
+    src: ikUrl(path, { width: 1280, quality: 72 }),
+    srcSet: ikSrcSet(path, 72, true),
     width: 1920,
     height: 1080,
     alt,
@@ -58,7 +57,6 @@ export const LEAD_PROJECT: Project = {
     "srt_lmu_macca_1",
     3,
     "Soar-N Racing Team McLaren GT3 in red, yellow, black and chrome, in Le Mans Ultimate",
-    true,
   ),
   action: { label: "View liveries", href: LINKS.liveries },
 };
@@ -102,12 +100,6 @@ export const SOFTWARE: Project[] = [
     period: "2025",
     description:
       "Fuel, stints, driver swaps and pit windows for long races, worked out properly. I built it for our own team after I decided there's only so much a spreadsheet can do. Feel free to try it out for your own team. It's free!",
-    image: {
-      src: planner,
-      width: 1400,
-      height: 1280,
-      alt: "Fuel calculator in the Sim Racing Enduro Planner",
-    },
     action: { label: "Open the planner", href: LINKS.planner },
   },
   {
@@ -115,11 +107,6 @@ export const SOFTWARE: Project[] = [
     period: "2024",
     description:
       "I built this simple tool with the help of a buddy to clean up liveries in Assetto Corsa Competizione.",
-    image: liveryPhoto(
-      "mhr_acc_madhatter",
-      1,
-      "Two Madhaus Racing Mad Hatter BMWs in Assetto Corsa Competizione",
-    ),
     action: {
       label: "View on GitHub",
       href: "https://github.com/Larjun/acc_liveries_clean_up",

@@ -29,34 +29,21 @@ function LeadProject({ project }: { project: Project }) {
   );
 }
 
-/** Logo, name and role, then the story. */
+/** Logo if there is one, name and role, then the story. */
 function ProjectRow({ project }: { project: Project }) {
   const { name, role, period, description, image, action } = project;
   return (
     <article className="jw-row">
-      <img {...image} loading="lazy" />
-      <div>
+      {image && <img {...image} loading="lazy" />}
+      <div className="jw-row-name">
         <h3>{name}</h3>
-        <p className="jw-role">{role}</p>
+        {role && <p className="jw-role">{role}</p>}
         <p className="jw-period">{period}</p>
       </div>
       <div className="jw-row-text">
         <p>{description}</p>
         {action && <Actions actions={[action]} />}
       </div>
-    </article>
-  );
-}
-
-function SoftwareProject({ project }: { project: Project }) {
-  const { name, period, description, image, action } = project;
-  return (
-    <article>
-      <img {...image} sizes="(max-width: 900px) 100vw, 600px" loading="lazy" />
-      <h3>{name}</h3>
-      <p className="jw-period">{period}</p>
-      <p>{description}</p>
-      {action && <Actions actions={[action]} />}
     </article>
   );
 }
@@ -81,11 +68,9 @@ export default function Projects() {
 
       <section>
         <h2>Software</h2>
-        <div className="jw-software">
-          {SOFTWARE.map((project) => (
-            <SoftwareProject key={project.name} project={project} />
-          ))}
-        </div>
+        {SOFTWARE.map((project) => (
+          <ProjectRow key={project.name} project={project} />
+        ))}
       </section>
 
       <section>
