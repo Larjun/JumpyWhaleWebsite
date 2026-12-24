@@ -47,7 +47,7 @@
   }
 
   .jw-panel--liveries > img {
-    object-position: 42% 50%;
+    object-position: 35% 50%;
   }
 
   .jw-panel--esports > img {
@@ -159,20 +159,26 @@
     margin-top: 0.9cqw;
   }
 
-  /* Dark grass above the Porsche's bonnet. */
+  /* The Honda and the contact Porsche leave the left side clear top to bottom. */
   .jw-panel--liveries {
-    --crop: 0.29;
-    --text-y: 0.13;
+    --crop: 0.15;
   }
 
-  .jw-panel--liveries .jw-panel-text {
-    left: 70.5%;
-    width: 26.5%;
+  .jw-panel--contact {
+    --crop: 0.4;
+  }
+
+  .jw-panel--liveries .jw-panel-text,
+  .jw-panel--contact .jw-panel-text {
+    top: 50%;
+    left: 4%;
+    width: 25%;
+    transform: translateY(-50%);
   }
 
   /* Open tarmac in front of the Soar-N Ferrari. */
   .jw-panel--esports {
-    --crop: 0.55;
+    --crop: 0.48;
     --text-y: 0.53;
   }
 
@@ -190,17 +196,5 @@
   .jw-panel--code .jw-panel-text {
     left: 4%;
     width: 28%;
-  }
-
-  /* Empty tarmac left of the Porsche, which is clear from top to bottom. */
-  .jw-panel--contact {
-    --crop: 0.4;
-  }
-
-  .jw-panel--contact .jw-panel-text {
-    top: 50%;
-    left: 4%;
-    width: 26%;
-    transform: translateY(-50%);
   }
 }

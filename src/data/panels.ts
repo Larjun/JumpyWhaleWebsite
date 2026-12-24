@@ -50,9 +50,9 @@ export const HOME_PANELS: PanelDef[] = [
       "I'd say I've made sixty sim racing liveries, but it's more than that and I've lost count.",
     ],
     photo: liveryPhoto(
-      "srt_acc_japanPorsche",
-      2,
-      "Soar-N Racing Team's 24 Hours of Suzuka special Porsche 911 GT3 R, painted with cherry blossom artwork, in Assetto Corsa Competizione",
+      "mhr_acc_honda_raiden",
+      4,
+      "Raiden Shogun from Genshin Impact making a heart with her hands, on the bonnet of Madhaus Racing's purple Honda NSX GT3 in Assetto Corsa Competizione",
     ),
     tone: "light",
     actions: [{ label: "View liveries", href: LINKS.liveries, primary: true }],
