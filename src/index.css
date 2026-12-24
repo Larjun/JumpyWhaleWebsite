@@ -136,13 +136,91 @@ a {
   margin-bottom: 8px;
 }
 
-@media (max-width: 560px) {
+.jw-burger {
+  display: none;
+}
+
+/* The menu opens from a burger button, over the page. */
+@media (max-width: 680px) {
+  .jw-header-inner {
+    flex-wrap: nowrap;
+    min-height: 56px;
+    padding-block: 0;
+  }
+
   .jw-logo {
     font-size: 1.5rem;
+    line-height: 44px;
+  }
+
+  .jw-burger {
+    display: grid;
+    place-content: center;
+    gap: 6px;
+    width: 44px;
+    height: 44px;
+    /* Lines the bars up with the page edge, not the tap area. */
+    margin-right: -10px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    cursor: pointer;
+  }
+
+  .jw-burger span {
+    width: 24px;
+    height: 2px;
+    background: currentColor;
+    transition:
+      transform 150ms ease-out,
+      opacity 150ms ease-out;
+  }
+
+  .jw-burger[aria-expanded="true"] span:nth-child(1) {
+    transform: translateY(8px) rotate(45deg);
+  }
+
+  .jw-burger[aria-expanded="true"] span:nth-child(2) {
+    opacity: 0;
+  }
+
+  .jw-burger[aria-expanded="true"] span:nth-child(3) {
+    transform: translateY(-8px) rotate(-45deg);
   }
 
   .jw-nav {
-    gap: 20px;
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    gap: 0;
+    padding: 8px 24px 16px;
+    border-bottom: 1px solid #2b302d;
+    background: var(--jw-bg);
+  }
+
+  .jw-nav--open {
+    display: flex;
+  }
+
+  .jw-nav a {
+    padding-block: 12px;
+    border-bottom: 0;
+    font-size: 1.25rem;
+  }
+
+  .jw-nav a:hover,
+  .jw-nav a[aria-current="page"] {
+    color: var(--jw-accent);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .jw-burger span {
+    transition: none;
   }
 }
 
