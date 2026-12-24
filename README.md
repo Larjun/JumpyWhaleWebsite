@@ -1,75 +1,43 @@
-# React + TypeScript + Vite
+# Jumpy Whale
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Arjun's portfolio at [www.jumpywhale.com](https://www.jumpywhale.com): liveries, sim racing and software. Built with React, TypeScript, Vite and Mantine.
 
-Currently, two official plugins are available:
+## Run it
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
-
-## React Compiler
-
-The React Compiler is enabled on this template. See [this documentation](https://react.dev/learn/react-compiler) for more information.
-
-Note: This will impact Vite dev & build performances.
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(["dist"]),
-  {
-    files: ["**/*.{ts,tsx}"],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ["./tsconfig.node.json", "./tsconfig.app.json"],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-]);
+```sh
+npm install
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+| Command           | What it does                                   |
+| ----------------- | ---------------------------------------------- |
+| `npm run build`   | Type-checks and builds the site into `dist/`   |
+| `npm run preview` | Serves the built site locally                  |
+| `npm run lint`    | Runs ESLint                                    |
+| `npm run format`  | Formats the code with Prettier                 |
+| `npm run deploy`  | Publishes `dist/` to GitHub Pages; build first |
 
-```js
-// eslint.config.js
-import reactX from "eslint-plugin-react-x";
-import reactDom from "eslint-plugin-react-dom";
+## Where things are
 
-export default defineConfig([
-  globalIgnores(["dist"]),
-  {
-    files: ["**/*.{ts,tsx}"],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs["recommended-typescript"],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ["./tsconfig.node.json", "./tsconfig.app.json"],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-]);
-```
+| To change                               | Edit                                       |
+| --------------------------------------- | ------------------------------------------ |
+| Home page text, photos and links        | `src/data/panels.ts`                       |
+| Projects                                | `src/data/projects.ts`                     |
+| About page text                         | `src/data/about.ts`                        |
+| Page titles, descriptions, share images | `src/data/pages.ts`, images in `public/og` |
+| Links used in more than one place       | `src/data/links.ts`                        |
+| Colours, header, footer, buttons        | `src/index.css`, `src/theme.ts`            |
+
+### Changing a home page photo
+
+On wide screens the text sits on an empty part of each photo. If you swap a photo, or make the text longer, set that panel's crop and text position again in `src/styles/home.css` so the text stays off the car. The comments there explain each value.
+
+### Adding a page
+
+Add the route in `src/App.tsx` and an entry in `src/data/pages.ts`. The build writes an HTML file for each entry, because GitHub Pages would otherwise answer that address with a 404.
+
+## Photos
+
+Livery photos, team logos and the About portrait load from ImageKit, the same storage that [design.jumpywhale.com](https://design.jumpywhale.com) uses. `src/lib/imagekit.ts` builds the addresses. Set `VITE_IMAGEKIT_API_ENDPOINT` to use a different ImageKit account.
+
+The logo typeface is Tele Marines. Its licence note is in `src/assets/font/tele_marines/`.

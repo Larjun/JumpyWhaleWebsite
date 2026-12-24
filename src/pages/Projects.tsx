@@ -1,45 +1,84 @@
-import { Box, Container, SimpleGrid, Stack, Text, Title } from "@mantine/core";
-import ProjectCard from "../components/ProjectCard";
-import Reveal from "../components/Reveal";
-import { PROJECTS } from "../data/projects";
+import Actions from "../components/Actions";
+import {
+  COMMUNITY,
+  LEAD_PROJECT,
+  SOFTWARE,
+  TEAMS,
+  type Project,
+} from "../data/projects";
+import "../styles/pages.css";
+
+/** Large photo with the details below. */
+function LeadProject({ project }: { project: Project }) {
+  const { name, role, period, description, image, action } = project;
+  return (
+    <article className="jw-lead">
+      <img {...image} sizes="(max-width: 1288px) 100vw, 1240px" />
+      <div className="jw-lead-text">
+        <div>
+          <h2>{name}</h2>
+          <p className="jw-role">{role}</p>
+          <p className="jw-period">{period}</p>
+        </div>
+        <div>
+          <p>{description}</p>
+          {action && <Actions actions={[action]} />}
+        </div>
+      </div>
+    </article>
+  );
+}
+
+/** Logo if there is one, name and role, then the story. */
+function ProjectRow({ project }: { project: Project }) {
+  const { name, role, period, description, image, action } = project;
+  return (
+    <article className="jw-row">
+      {image && <img {...image} loading="lazy" />}
+      <div className="jw-row-name">
+        <h3>{name}</h3>
+        {role && <p className="jw-role">{role}</p>}
+        <p className="jw-period">{period}</p>
+      </div>
+      <div className="jw-row-text">
+        <p>{description}</p>
+        {action && <Actions actions={[action]} />}
+      </div>
+    </article>
+  );
+}
 
 export default function Projects() {
   return (
-    <Box
-      className="jw-banner"
-      pt={{ base: 48, sm: 72 }}
-      pb={{ base: 64, sm: 96 }}
-    >
-      <Container size="lg" style={{ position: "relative", zIndex: 2 }}>
-        <Reveal>
-          <Stack gap="sm" mb={{ base: 40, sm: 56 }} maw={680}>
-            <Title
-              order={1}
-              className="jw-display"
-              fz={{ base: "1.75rem", sm: "2.75rem" }}
-              lh={1.18}
-            >
-              My Work
-            </Title>
-            <Text size="lg" c="dimmed">
-              The people I race with, the cars I&apos;ve painted for them, and a
-              few things I built along the way.
-            </Text>
-          </Stack>
-        </Reveal>
+    <div className="jw-wrap jw-page">
+      <h1>Projects</h1>
+      <p className="jw-intro">
+        The people I race with, the cars I&apos;ve painted for them, and a few
+        things I built along the way.
+      </p>
 
-        <SimpleGrid cols={{ base: 1, sm: 2, lg: 3 }} spacing="lg">
-          {PROJECTS.map((project, i) => (
-            <Reveal
-              key={project.name}
-              delay={(i % 3) * 0.08}
-              style={{ height: "100%" }}
-            >
-              <ProjectCard project={project} />
-            </Reveal>
-          ))}
-        </SimpleGrid>
-      </Container>
-    </Box>
+      <LeadProject project={LEAD_PROJECT} />
+
+      <section>
+        <h2>Teams and leagues</h2>
+        {TEAMS.map((project) => (
+          <ProjectRow key={project.name} project={project} />
+        ))}
+      </section>
+
+      <section id="software">
+        <h2>Software</h2>
+        {SOFTWARE.map((project) => (
+          <ProjectRow key={project.name} project={project} />
+        ))}
+      </section>
+
+      <section>
+        <h2>Content and community</h2>
+        {COMMUNITY.map((project) => (
+          <ProjectRow key={project.name} project={project} />
+        ))}
+      </section>
+    </div>
   );
 }
