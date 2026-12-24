@@ -11,6 +11,7 @@ export type PanelDef = {
   photo: { src: string; srcSet: string; alt: string };
   /** Text colour that reads on the photo: light on dark track, or dark on pale. */
   tone: "light" | "dark";
+  /** Start with one primary action (the button). Any others are text links. */
   actions: Action[];
 };
 
@@ -68,7 +69,7 @@ export const HOME_PANELS: PanelDef[] = [
       "DTS Academy Aston Martin V8 Vantage GT3 Evo in red, white and black, seen from above in Le Mans Ultimate",
     ),
     tone: "dark",
-    actions: [{ label: "See projects", href: "/projects" }],
+    actions: [{ label: "See projects", href: "/projects", primary: true }],
   },
   {
     id: "code",
@@ -84,7 +85,7 @@ export const HOME_PANELS: PanelDef[] = [
     ),
     tone: "dark",
     actions: [
-      { label: "Open the planner", href: LINKS.planner },
+      { label: "Open the planner", href: LINKS.planner, primary: true },
       { label: "Visit SRA", href: LINKS.sra },
     ],
   },
