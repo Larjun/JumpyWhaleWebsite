@@ -1,5 +1,6 @@
 import type { Action } from "../components/Actions";
-import { ikSrcSet, ikUrl, liveryPath } from "../lib/imagekit";
+import { ikSrcSet, ikUrl } from "../lib/imagekit";
+import { MAIN_CAR, MORE_CARS } from "./cars";
 import { LINKS } from "./links";
 
 export type ProjectImage = {
@@ -20,16 +21,11 @@ export type Project = {
   action?: Action;
 };
 
-/** A livery photo from the design site's ImageKit bucket. */
-function liveryPhoto(
-  photoName: string,
-  photoIndex: number,
-  alt: string,
-): ProjectImage {
-  const path = liveryPath(photoName, photoIndex);
+/** A livery photo, from its ImageKit link. */
+function carPhoto(link: string, alt: string): ProjectImage {
   return {
-    src: ikUrl(path, { width: 1280, quality: 72 }),
-    srcSet: ikSrcSet(path, 72, true),
+    src: ikUrl(link, { width: 1280, quality: 72 }),
+    srcSet: ikSrcSet(link, 72, true),
     width: 1920,
     height: 1080,
     alt,
@@ -52,14 +48,16 @@ export const LEAD_PROJECT: Project = {
   role: "Freelance livery creator",
   period: "2021 to present",
   description:
-    "My livery design studio, and the reason for most of my late nights. I've been making sim racing liveries for drivers, teams and leagues since 2021: over 60 since 2024, and many more over the years. I pride myself on creating the best-looking liveries for my clients and seeing my work on track.",
-  image: liveryPhoto(
-    "srt_lmu_macca_1",
-    3,
-    "Soar-N Racing Team McLaren GT3 in red, yellow, black and chrome, in Le Mans Ultimate",
-  ),
+    "My livery design studio, and the reason for most of my late nights. I've made over 60 liveries for drivers, teams and leagues since 2024, and many more before that. I pride myself on creating the best-looking liveries and seeing my work on track.",
+  image: carPhoto(MAIN_CAR.photo, MAIN_CAR.alt),
   action: { label: "View liveries", href: LINKS.liveries },
 };
+
+/** Small photos under the lead photo. Swap them in cars.ts. */
+export const MORE_CAR_PHOTOS = MORE_CARS.map(({ photo, alt, link }) => ({
+  href: link,
+  image: carPhoto(photo, alt),
+}));
 
 export const TEAMS: Project[] = [
   {
@@ -67,7 +65,7 @@ export const TEAMS: Project[] = [
     role: "Creative Design Officer",
     period: "2021 to present",
     description:
-      "Soar-N Racing Team is my home. I've been with this team since I got back into sim racing at the start of 2021, and we've had so many adventures in Assetto Corsa Competizione, iRacing and Le Mans Ultimate. I started out designing liveries for our virtual endurance races, and I now look after the team's visual identity. I manage the livery design team, among other branding and creative tasks. I make sure we look the best, whether we win races or finish at the back.",
+      "Soar-N is my home. I joined when I got back into sim racing in 2021, designing liveries for our endurance races. Now I look after the team's visual identity and manage the livery design team. I make sure we look the best, whether we win races or finish at the back.",
     image: logo("soarnLogo.png", "Soar-N Racing Team logo"),
     action: { label: "Visit Soar-N", href: "https://soarn.co" },
   },
@@ -76,7 +74,7 @@ export const TEAMS: Project[] = [
     role: "Livery creator and manager",
     period: "2026 to present",
     description:
-      "I joined DTS Academy Esports in 2026 as a livery maker. I now manage how sponsors and partners are represented by the team, and make sure they're happy with it. I also manage team line-ups for the endurance races in Le Mans Ultimate.",
+      "I joined in 2026 as a livery maker. I now make sure sponsors and partners are happy with how the team represents them, and manage line-ups for the endurance races in Le Mans Ultimate.",
     image: logo("dtsLogo.png", "DTS Academy logo"),
     action: {
       label: "Visit DTS Academy",
@@ -108,7 +106,7 @@ export const SOFTWARE: Project[] = [
     role: "Creator",
     period: "2025",
     description:
-      "Fuel, stints, driver swaps and pit windows for long races, worked out properly. I built it for our own team after I decided there's only so much a spreadsheet can do. Feel free to try it out for your own team. It's free!",
+      "Fuel, stints, driver swaps and pit windows for long races, worked out properly. I built it for our team after I decided there's only so much a spreadsheet can do. It's free, so try it for yours!",
     action: { label: "Open the planner", href: LINKS.planner },
   },
   {
@@ -144,7 +142,7 @@ export const COMMUNITY: Project[] = [
     role: "Community and events manager",
     period: "2020 to 2024",
     description:
-      "I was in charge of running a community of over 3,000 gamers, and put on convention-style events once or twice a semester. I also ran the occasional game night, helped set up other community events, and pitched in with esports when we were short staffed.",
+      "I ran a community of over 3,000 gamers and put on convention-style events once or twice a semester. I also ran game nights and pitched in with esports when we were short staffed.",
     image: logo("cug.png", "University of Colorado Gaming logo"),
   },
 ];

@@ -59,12 +59,21 @@ function ButtonAction({ label, href, outline }: Action & { outline: boolean }) {
   );
 }
 
-/** The first action is a filled button and any others are outlined, on every page. */
-export default function Actions({ actions }: { actions: Action[] }) {
+/**
+ * The first action is a filled button and any others are outlined. `quiet`
+ * outlines them all, for lists where a filled button on every item is too much.
+ */
+export default function Actions({
+  actions,
+  quiet = false,
+}: {
+  actions: Action[];
+  quiet?: boolean;
+}) {
   return (
     <div className="jw-actions">
       {actions.map((action, i) => (
-        <ButtonAction key={action.label} {...action} outline={i > 0} />
+        <ButtonAction key={action.label} {...action} outline={quiet || i > 0} />
       ))}
     </div>
   );

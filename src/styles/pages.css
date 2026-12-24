@@ -62,6 +62,26 @@
   object-position: 50% 62%;
 }
 
+.jw-more-cars {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px;
+  margin-top: 4px;
+}
+
+.jw-car {
+  display: block;
+}
+
+.jw-car img {
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+.jw-car:hover img {
+  opacity: 0.85;
+}
+
 .jw-lead-text {
   display: grid;
   grid-template-columns: 1fr 1.5fr;
@@ -92,6 +112,35 @@
 
 .jw-row .jw-actions {
   margin-top: 16px;
+}
+
+/* Short text-only projects, three to a row. Extra ones start a new row. */
+.jw-columns {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 40px;
+  /* Same space below as the rows in the other sections. */
+  padding-bottom: 32px;
+}
+
+.jw-columns .jw-row {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 16px;
+  padding-block: 24px 0;
+}
+
+/* Lines the buttons up when the texts differ in length. */
+.jw-columns .jw-row-text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+
+.jw-columns .jw-actions {
+  margin-top: auto;
+  padding-top: 16px;
 }
 
 /* ─── About ──────────────────────────────────────────────────────────────── */
@@ -169,6 +218,11 @@
 
   .jw-row-text {
     grid-column: 1 / -1;
+  }
+
+  .jw-columns {
+    grid-template-columns: 1fr;
+    gap: 32px;
   }
 
   .jw-about {

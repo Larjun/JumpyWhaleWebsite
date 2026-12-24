@@ -1,19 +1,31 @@
-import Actions from "../components/Actions";
+import Actions, { SmartLink } from "../components/Actions";
 import {
   COMMUNITY,
   LEAD_PROJECT,
+  MORE_CAR_PHOTOS,
   SOFTWARE,
   TEAMS,
   type Project,
 } from "../data/projects";
 import "../styles/pages.css";
 
-/** Large photo with the details below. */
+/** Large photo, a row of smaller ones, then the details. */
 function LeadProject({ project }: { project: Project }) {
   const { name, role, period, description, image, action } = project;
   return (
     <article className="jw-lead">
       <img {...image} sizes="(max-width: 1288px) 100vw, 1240px" />
+      <div className="jw-more-cars">
+        {MORE_CAR_PHOTOS.map(({ href, image }) => (
+          <SmartLink key={image.src} href={href} className="jw-car">
+            <img
+              {...image}
+              sizes="(max-width: 1288px) 33vw, 411px"
+              loading="lazy"
+            />
+          </SmartLink>
+        ))}
+      </div>
       <div className="jw-lead-text">
         <div>
           <h2>{name}</h2>
@@ -42,7 +54,7 @@ function ProjectRow({ project }: { project: Project }) {
       </div>
       <div className="jw-row-text">
         <p>{description}</p>
-        {action && <Actions actions={[action]} />}
+        {action && <Actions actions={[action]} quiet />}
       </div>
     </article>
   );
@@ -68,9 +80,11 @@ export default function Projects() {
 
       <section id="software">
         <h2>Software</h2>
-        {SOFTWARE.map((project) => (
-          <ProjectRow key={project.name} project={project} />
-        ))}
+        <div className="jw-columns">
+          {SOFTWARE.map((project) => (
+            <ProjectRow key={project.name} project={project} />
+          ))}
+        </div>
       </section>
 
       <section>

@@ -15,8 +15,11 @@ export type IkTransform = {
   aspectRatio?: string;
 };
 
+/** Takes a path in the bucket, or a full ImageKit link pasted from the browser. */
 export function ikUrl(path: string, tr?: IkTransform): string {
-  const url = `${BASE}/${path.replace(/^\//, "")}`;
+  const url = path.startsWith("https://")
+    ? path.split("?")[0]
+    : `${BASE}/${path.replace(/^\//, "")}`;
   if (!tr) return url;
 
   const parts: string[] = [];

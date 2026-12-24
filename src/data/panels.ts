@@ -72,10 +72,9 @@ export const HOME_PANELS: PanelDef[] = [
   },
   {
     id: "code",
-    headline: "I also write the code",
+    headline: "I build cool software too",
     body: [
-      "Out of the sim, I'm a software developer. I have a degree in computer science and I've worked in Big Tech.",
-      "I like to build and maintain cool software, like my Sim Racing Enduro Planner and the Sim Racing Alliance website.",
+      "I make tools and websites for sim racing teams and leagues, and I keep finding more stuff to build.",
     ],
     photo: liveryPhoto(
       "mhr_acc_550Fezza",
