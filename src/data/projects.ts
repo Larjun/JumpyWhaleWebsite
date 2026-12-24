@@ -55,9 +55,9 @@ export const LEAD_PROJECT: Project = {
   description:
     "My livery design studio, and the reason for most of my late nights. I've been making sim racing liveries for drivers, teams and leagues since 2021: over 60 since 2024, and many more over the years. I pride myself on creating the best-looking liveries for my clients and seeing my work on track.",
   image: liveryPhoto(
-    "jwd_genesis_3",
-    4,
-    "Side view of the teal and white Jumpy Whale Design Genesis on track",
+    "srt_lmu_macca_1",
+    3,
+    "Soar-N Racing Team McLaren GT3 in red, yellow, black and chrome, in Le Mans Ultimate",
     true,
   ),
   action: { label: "View liveries", href: LINKS.liveries, primary: true },
