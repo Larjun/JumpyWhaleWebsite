@@ -14,6 +14,33 @@
   background: var(--jw-surface);
 }
 
+/* A line in the gap, in the main colour of the car above it. */
+.jw-panel:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background: var(--line);
+}
+
+.jw-panel--hero {
+  --line: #12d996;
+}
+
+.jw-panel--liveries {
+  --line: #b48cf2;
+}
+
+.jw-panel--esports {
+  --line: #c01f3a;
+}
+
+.jw-panel--code {
+  --line: #f5b50a;
+}
+
 .jw-panel > img {
   display: block;
   width: 100%;
