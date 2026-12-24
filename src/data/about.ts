@@ -20,7 +20,10 @@ export const COCKPIT_SPECS: SpecItem[] = [
     label: "Who I race with",
     value: "Soar-N Racing Team · DTS Academy Esports",
   },
-  { label: "What tools I use", value: "Affinity Designer · Affinity Photo · OBS · DaVinci Resolve" },
+  {
+    label: "What tools I use",
+    value: "Affinity Designer · Affinity Photo · OBS · DaVinci Resolve",
+  },
   {
     label: "What I can do",
     value:
@@ -28,13 +31,11 @@ export const COCKPIT_SPECS: SpecItem[] = [
   },
   {
     label: "Favourites",
-    value:
-      "Circuit of the Americas · All Oreca LMDHs ·Lewis Hamilton",
+    value: "Circuit of the Americas · All Oreca LMDHs ·Lewis Hamilton",
   },
   {
     label: "Away from the sim",
-    value:
-      "Software Developer",
+    value: "Software Developer",
   },
 ];
 

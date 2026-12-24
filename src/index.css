@@ -1,412 +1,180 @@
-/* Tele Marines — Regular */
-@font-face {
-  font-family: "Tele Marines";
-  src: url("./assets/font/tele_marines/telemarines1.ttf") format("truetype");
-  font-weight: 400;
-  font-style: normal;
-  font-stretch: normal;
-}
-
-/* Tele Marines — Italic */
-@font-face {
-  font-family: "Tele Marines";
-  src: url("./assets/font/tele_marines/telemarinesital1.ttf") format("truetype");
-  font-weight: 400;
-  font-style: italic;
-  font-stretch: normal;
-}
-
-/* Tele Marines — Semi-Italic (oblique) */
-@font-face {
-  font-family: "Tele Marines";
-  src: url("./assets/font/tele_marines/telemarinessemita1.ttf")
-    format("truetype");
-  font-weight: 400;
-  font-style: oblique;
-  font-stretch: normal;
-}
-
-/* Tele Marines — Bold */
-@font-face {
-  font-family: "Tele Marines";
-  src: url("./assets/font/tele_marines/telemarinesbold1.ttf") format("truetype");
-  font-weight: 700;
-  font-style: normal;
-  font-stretch: normal;
-}
-
-/* Tele Marines — Bold Italic */
+/* The logo's typeface. Only the bold italic is used. */
 @font-face {
   font-family: "Tele Marines";
   src: url("./assets/font/tele_marines/telemarinesboldital1.ttf")
     format("truetype");
   font-weight: 700;
   font-style: italic;
-  font-stretch: normal;
+  font-display: swap;
 }
-
-/* Tele Marines — Bold Semi-Italic (oblique) */
-@font-face {
-  font-family: "Tele Marines";
-  src: url("./assets/font/tele_marines/telemarinesboldsemital1.ttf")
-    format("truetype");
-  font-weight: 700;
-  font-style: oblique;
-  font-stretch: normal;
-}
-
-/* Tele Marines — Condensed */
-@font-face {
-  font-family: "Tele Marines";
-  src: url("./assets/font/tele_marines/telemarinescond1.ttf") format("truetype");
-  font-weight: 400;
-  font-style: normal;
-  font-stretch: condensed;
-}
-
-/* Tele Marines — Condensed Italic */
-@font-face {
-  font-family: "Tele Marines";
-  src: url("./assets/font/tele_marines/telemarinescondital1.ttf")
-    format("truetype");
-  font-weight: 400;
-  font-style: italic;
-  font-stretch: condensed;
-}
-
-/* Tele Marines — Expanded */
-@font-face {
-  font-family: "Tele Marines";
-  src: url("./assets/font/tele_marines/telemarinesexpand1.ttf")
-    format("truetype");
-  font-weight: 400;
-  font-style: normal;
-  font-stretch: expanded;
-}
-
-/* Tele Marines — Expanded Italic */
-@font-face {
-  font-family: "Tele Marines";
-  src: url("./assets/font/tele_marines/telemarinesexpandital.ttf")
-    format("truetype");
-  font-weight: 400;
-  font-style: italic;
-  font-stretch: expanded;
-}
-
-/* Tele Marines — Bold Expanded */
-@font-face {
-  font-family: "Tele Marines";
-  src: url("./assets/font/tele_marines/telemarinesboldexpand.ttf")
-    format("truetype");
-  font-weight: 700;
-  font-style: normal;
-  font-stretch: expanded;
-}
-
-/* Tele Marines — Bold Expanded Italic */
-@font-face {
-  font-family: "Tele Marines";
-  src: url("./assets/font/tele_marines/telemarinesboldexpandital1.ttf")
-    format("truetype");
-  font-weight: 700;
-  font-style: italic;
-  font-stretch: expanded;
-}
-
-/* Tele Marines 3D — decorative variants */
-@font-face {
-  font-family: "Tele Marines 3D";
-  src: url("./assets/font/tele_marines/telemarines3d1.ttf") format("truetype");
-  font-weight: 400;
-  font-style: normal;
-}
-
-@font-face {
-  font-family: "Tele Marines 3D";
-  src: url("./assets/font/tele_marines/telemarines3dital1.ttf")
-    format("truetype");
-  font-weight: 400;
-  font-style: italic;
-}
-
-/* Tele Marines Leftalic — decorative */
-@font-face {
-  font-family: "Tele Marines Leftalic";
-  src: url("./assets/font/tele_marines/telemarinessleft1.ttf")
-    format("truetype");
-  font-weight: 400;
-  font-style: normal;
-}
-
-body {
-  margin: 0;
-}
-
-/* ══════════════════════════════════════════════════════════════════════════════
-   Jumpy Whale — motorsport design language
-   Accent #00FFA1 · headings Michroma · body Blinker · logo Tele Marines
-   ══════════════════════════════════════════════════════════════════════════════ */
 
 :root {
   --jw-accent: #00ffa1;
-  --jw-nav-h: 64px;
-  --jw-slash: 15deg;
+  --jw-ink: #07130e;
+  --jw-bg: #0f0f0f;
+  --jw-surface: #202422;
+  --jw-line: #3a413d;
+  --jw-text: #f2f5f3;
+  --jw-muted: #a9b3ae;
+  --jw-focus: var(--jw-accent);
+  color-scheme: dark;
+  scrollbar-color: #00a86b var(--jw-bg);
 }
 
-html {
-  /* No scroll-behavior here — Lenis handles easing, and the two fight. */
-  scroll-padding-top: var(--jw-nav-h);
+/* ─── Base ───────────────────────────────────────────────────────────────── */
+
+body {
+  margin: 0;
+  background: var(--jw-bg);
+  color: var(--jw-text);
+  font:
+    400 1.125rem/1.5 "Blinker",
+    system-ui,
+    sans-serif;
 }
 
-/* Headings — Michroma is wide and single-weight, so it runs upright at 400
-   with slightly negative tracking and a taller line box. */
-.jw-display {
+::selection {
+  background: var(--jw-accent);
+  color: var(--jw-ink);
+}
+
+:focus-visible {
+  outline: 3px solid var(--jw-focus);
+  outline-offset: 3px;
+}
+
+/* Michroma is wide and ships a single weight; bold would be faked. */
+h1,
+h2,
+h3 {
+  margin: 0;
   font-family: "Michroma", system-ui, sans-serif;
-  font-style: normal;
   font-weight: 400;
   letter-spacing: -0.015em;
-  line-height: 1.18;
+  line-height: 1.2;
+  text-wrap: balance;
 }
 
-/* Tele Marines is now reserved for the logo alone. */
-.jw-logo {
-  font-family: "Tele Marines", system-ui, sans-serif;
-  font-style: italic;
-  font-weight: 700;
-  letter-spacing: 0.01em;
+p {
+  max-width: 64ch;
+  margin: 0;
+  text-wrap: pretty;
 }
 
-/* ─── Sticky nav ─────────────────────────────────────────────────────────────── */
+a {
+  color: inherit;
+}
 
-.jw-nav {
+.jw-wrap {
+  width: min(1240px, 100% - 48px);
+  margin-inline: auto;
+}
+
+/* ─── Header and footer ──────────────────────────────────────────────────── */
+
+.jw-header {
   position: sticky;
   top: 0;
   z-index: 200;
-  height: var(--jw-nav-h);
-  background: color-mix(in srgb, var(--mantine-color-body) 82%, transparent);
-  backdrop-filter: blur(12px) saturate(140%);
-  -webkit-backdrop-filter: blur(12px) saturate(140%);
-  border-bottom: 1px solid transparent;
-  transition:
-    border-color 0.25s ease,
-    background 0.25s ease;
+  background: var(--jw-bg);
+  border-bottom: 1px solid #2b302d;
 }
 
-.jw-nav[data-scrolled="true"] {
-  border-bottom-color: color-mix(in srgb, var(--jw-accent) 45%, transparent);
-  background: color-mix(in srgb, var(--mantine-color-body) 94%, transparent);
-}
-
-.jw-navlink {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  height: var(--jw-nav-h);
-  padding: 0 2px;
-  font-size: 0.95rem;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--mantine-color-text);
-  text-decoration: none;
-  opacity: 0.68;
-  transition:
-    opacity 0.2s ease,
-    color 0.2s ease;
-}
-
-.jw-navlink:hover {
-  opacity: 1;
-  color: var(--jw-accent);
-}
-
-/* Muted glyph marking a nav link that leaves the site. */
-.jw-navlink-ext {
-  margin-left: 5px;
-  color: var(--mantine-color-dimmed);
-  opacity: 0.65;
-  transition: opacity 0.2s ease;
-}
-
-.jw-navlink:hover .jw-navlink-ext {
-  opacity: 1;
-}
-
-/* The sliding timing-screen underline */
-.jw-navlink::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 14px;
-  height: 2px;
-  background: var(--jw-accent);
-  transform: scaleX(0);
-  transform-origin: left center;
-  transition: transform 0.28s cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-.jw-navlink.is-active {
-  opacity: 1;
-  color: var(--jw-accent);
-}
-
-.jw-navlink.is-active::after,
-.jw-navlink:hover::after {
-  transform: scaleX(1);
-}
-
-/* Drawer variant — same link, stacked and larger */
-.jw-navlink-mobile {
-  height: auto;
-  font-size: 1.5rem;
-  padding: 14px 0;
-}
-
-.jw-navlink-mobile::after {
-  bottom: 6px;
-}
-
-/* ─── Banner divider ─────────────────────────────────────────────────────────── */
-
-.jw-divider {
-  position: relative;
-  z-index: 3;
-  height: 1px;
-  width: 100%;
-  background: color-mix(in srgb, var(--jw-accent) 40%, transparent);
-  box-shadow:
-    0 0 10px color-mix(in srgb, var(--jw-accent) 28%, transparent),
-    0 -10px 20px -12px rgba(0, 0, 0, 0.75),
-    0 10px 20px -12px rgba(0, 0, 0, 0.75);
-}
-
-/* ─── Banners ────────────────────────────────────────────────────────────────── */
-
-.jw-banner {
-  position: relative;
-  overflow: hidden;
-  isolation: isolate;
-}
-
-/* The 15° speed slash drawn on a banner edge */
-.jw-slash {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  z-index: 1;
-}
-
-.jw-slash::before {
-  content: "";
-  position: absolute;
-  top: -20%;
-  bottom: -20%;
-  left: -8%;
-  width: 3px;
-  background: var(--jw-accent);
-  transform: rotate(var(--jw-slash));
-  opacity: 0.55;
-}
-
-.jw-banner-media {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-}
-
-.jw-banner-media img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center;
-  display: block;
-}
-
-/* Flat wash over a banner photo — no gradient, just an even darkening. */
-.jw-banner-dim {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  background: rgba(0, 0, 0, 0.45);
-}
-
-/* Asphalt-ish grid texture for photo-less banners */
-.jw-grid-texture {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  background-image:
-    linear-gradient(
-      to right,
-      color-mix(in srgb, var(--mantine-color-text) 7%, transparent) 1px,
-      transparent 1px
-    ),
-    linear-gradient(
-      to bottom,
-      color-mix(in srgb, var(--mantine-color-text) 7%, transparent) 1px,
-      transparent 1px
-    );
-  background-size: 64px 64px;
-  mask-image: radial-gradient(ellipse at 30% 40%, black, transparent 78%);
-  -webkit-mask-image: radial-gradient(
-    ellipse at 30% 40%,
-    black,
-    transparent 78%
-  );
-}
-
-/* Clearly-marked placeholder where a real image is still missing */
-.jw-placeholder {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  background:
-    repeating-linear-gradient(
-      135deg,
-      color-mix(in srgb, var(--jw-accent) 9%, transparent) 0 14px,
-      transparent 14px 28px
-    ),
-    linear-gradient(135deg, #101b17, #0a0a0a 60%, #13231d);
-}
-
-/* ─── Section label: "01 / LIVERIES" ────────────────────────────────────────── */
-
-.jw-sectionlabel {
+.jw-header-inner {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 12px;
-  font-family: "Michroma", system-ui, sans-serif;
-  font-size: 0.7rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  justify-content: space-between;
+  gap: 8px 32px;
+  min-height: 64px;
+  padding-block: 8px;
+}
+
+.jw-logo {
   color: var(--jw-accent);
+  font:
+    italic 700 1.75rem/1 "Tele Marines",
+    system-ui,
+    sans-serif;
+  text-decoration: none;
+  white-space: nowrap;
 }
 
-.jw-sectionlabel::after {
-  content: "";
-  flex: 1;
-  max-width: 120px;
-  height: 1px;
-  background: linear-gradient(
-    90deg,
-    var(--jw-accent),
-    color-mix(in srgb, var(--jw-accent) 0%, transparent)
-  );
+.jw-nav {
+  display: flex;
+  gap: 28px;
 }
 
-/* Right-aligned banners read inward, so the rule leads instead of trails. */
-.jw-sectionlabel--right {
-  flex-direction: row-reverse;
+.jw-nav a {
+  padding-block: 8px;
+  border-bottom: 2px solid transparent;
+  font-weight: 600;
+  text-decoration: none;
 }
 
-.jw-sectionlabel--right::after {
-  background: linear-gradient(
-    270deg,
-    var(--jw-accent),
-    color-mix(in srgb, var(--jw-accent) 0%, transparent)
-  );
+.jw-nav a:hover,
+.jw-nav a[aria-current="page"] {
+  border-color: var(--jw-accent);
+}
+
+.jw-footer {
+  padding: 40px 24px;
+  color: var(--jw-muted);
+  font-size: 1rem;
+  text-align: center;
+}
+
+.jw-footer p {
+  margin-inline: auto;
+}
+
+.jw-footer-links {
+  display: flex;
+  justify-content: center;
+  gap: 24px;
+  margin-bottom: 8px;
+}
+
+@media (max-width: 560px) {
+  .jw-logo {
+    font-size: 1.5rem;
+  }
+
+  .jw-nav {
+    gap: 20px;
+  }
+}
+
+/* ─── Buttons and links ──────────────────────────────────────────────────── */
+
+.jw-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 24px;
+  margin-top: 20px;
+}
+
+.jw-button {
+  height: auto;
+  padding: 0.6em 1.2em;
+  font-size: inherit;
+  line-height: 1.5;
+}
+
+.jw-button:hover {
+  background: #80ffd1;
+}
+
+.jw-link {
+  padding-block: 6px;
+  font-weight: 600;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
+}
+
+.jw-link:hover {
+  text-decoration-thickness: 3px;
 }
 
 /* ─── Scroll reveal ─────────────────────────────────────────────────────────── */

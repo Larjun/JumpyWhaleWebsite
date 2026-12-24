@@ -7,9 +7,7 @@ const prefersReducedMotion = () =>
   window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 /**
- * Eased scrolling for the whole site. Lenis interpolates the scroll position
- * each frame, which is what lets the banner snapping ease rather than jump —
- * native scroll-snap gives no control over its own curve.
+ * Eased wheel scrolling for the whole site.
  *
  * Anyone who asks for reduced motion gets ordinary native scrolling instead.
  */
