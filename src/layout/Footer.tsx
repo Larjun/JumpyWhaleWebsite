@@ -8,6 +8,7 @@ export default function Footer() {
         <SmartLink href={LINKS.liveries}>Liveries</SmartLink>
         <SmartLink href={LINKS.youtube}>YouTube</SmartLink>
         <SmartLink href={LINKS.resume}>Resume</SmartLink>
+        <SmartLink href="/privacy">Privacy</SmartLink>
       </p>
       <p>
         © {new Date().getFullYear()} Jumpy Whale. All liveries designed by

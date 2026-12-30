@@ -42,6 +42,14 @@ export const PAGES: PageMeta[] = [
     image: "/og/home.jpg",
     imageAlt: "Teal and white Jumpy Whale Design Genesis cornering on track",
   },
+  {
+    path: "/privacy",
+    file: "privacy.html",
+    title: "Privacy | Jumpy Whale",
+    description: "What this site counts when you visit, and what it doesn't.",
+    image: "/og/home.jpg",
+    imageAlt: "Teal and white Jumpy Whale Design Genesis cornering on track",
+  },
 ];
 
 /** The page for a URL path. Unknown paths get the home page, as the router does. */

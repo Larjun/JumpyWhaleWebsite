@@ -1,4 +1,4 @@
-/* Projects and About. */
+/* Projects, About and Privacy. */
 .jw-page {
   padding-block: 64px 32px;
 }
@@ -48,6 +48,24 @@
 
 .jw-period {
   color: var(--jw-muted);
+}
+
+/* ─── Privacy ────────────────────────────────────────────────────────────── */
+
+.jw-privacy {
+  display: grid;
+  gap: 28px 56px;
+}
+
+.jw-privacy h2 {
+  margin-bottom: 8px;
+  font-size: 1.2rem;
+}
+
+@media (min-width: 761px) {
+  .jw-privacy {
+    grid-template-columns: 1.25fr 1fr;
+  }
 }
 
 /* ─── Projects ───────────────────────────────────────────────────────────── */
