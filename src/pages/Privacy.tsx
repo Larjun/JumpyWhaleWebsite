@@ -1,4 +1,4 @@
-import { LINKS } from "../data/links";
+import { EMAIL, LINKS } from "../data/links";
 import "../styles/pages.css";
 
 /** What the visit counter (Cloudflare Web Analytics) records. Keep it true if the site starts using anything else. */
@@ -34,7 +34,7 @@ export default function Privacy() {
         <div>
           <h2>Questions</h2>
           <p>
-            <a href={LINKS.email}>Email me</a> and I’ll answer.
+            Email <a href={LINKS.email}>{EMAIL}</a> and I’ll answer.
           </p>
         </div>
       </div>

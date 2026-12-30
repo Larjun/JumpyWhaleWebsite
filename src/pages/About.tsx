@@ -1,6 +1,6 @@
 import Actions from "../components/Actions";
 import { ABOUT_FACTS, ABOUT_INTRO, ABOUT_PARAGRAPHS } from "../data/about";
-import { LINKS } from "../data/links";
+import { EMAIL, LINKS } from "../data/links";
 import { ikPortrait } from "../lib/imagekit";
 import "../styles/pages.css";
 
@@ -29,8 +29,8 @@ export default function About() {
         </dl>
         <Actions
           actions={[
-            { label: "Email me", href: LINKS.email },
             { label: "My resume", href: LINKS.resume },
+            { label: EMAIL, href: LINKS.email },
           ]}
         />
       </div>

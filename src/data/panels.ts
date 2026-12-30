@@ -1,6 +1,6 @@
 import type { Action } from "../components/Actions";
 import { ikSrcSet, ikUrl, liveryPath } from "../lib/imagekit";
-import { LINKS } from "./links";
+import { EMAIL, LINKS } from "./links";
 
 export type PanelDef = {
   /** Also picks the photo crop and text position in styles/home.css. */
@@ -99,6 +99,6 @@ export const HOME_PANELS: PanelDef[] = [
       "Soar-N Racing Team's Porsche 911 GT3 R in dazzle camo, seen from above in iRacing",
     ),
     tone: "light",
-    actions: [{ label: "Email me", href: LINKS.email }],
+    actions: [{ label: EMAIL, href: LINKS.email }],
   },
 ];

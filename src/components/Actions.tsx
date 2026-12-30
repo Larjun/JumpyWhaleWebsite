@@ -39,6 +39,10 @@ export function SmartLink({
 }
 
 function ButtonAction({ label, href, outline }: Action & { outline: boolean }) {
+  // Plain text, so the address can be selected and copied.
+  if (href.startsWith("mailto:")) {
+    return <SmartLink href={href}>{label}</SmartLink>;
+  }
   const className = outline ? "jw-button jw-button--outline" : "jw-button";
   if (href.startsWith("/")) {
     return (
@@ -48,12 +52,7 @@ function ButtonAction({ label, href, outline }: Action & { outline: boolean }) {
     );
   }
   return (
-    <Button
-      component="a"
-      href={href}
-      className={className}
-      {...(href.startsWith("mailto:") ? {} : external)}
-    >
+    <Button component="a" href={href} className={className} {...external}>
       {label}
     </Button>
   );
